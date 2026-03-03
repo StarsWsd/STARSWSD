@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STARSWSD | Official Online Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            overflow-x: hidden;
+        }
+        .black-gradient {
+            background: linear-gradient(180deg, #000 0%, #1a1a1a 100%);
+        }
+        .product-card:hover .download-btn {
+            opacity: 1;
+        }
+        .wa-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .popup-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 99;
+            transform: translateY(200%);
+            transition: transform 0.5s ease-in-out;
+        }
+        .popup-active {
+            transform: translateY(0);
+        }
+        /* Admin Modal Style */
+        #adminModal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-black tracking-tighter">STARSWSD</h1>
+            <div class="flex gap-4 text-sm font-bold uppercase tracking-widest">
+                <a href="#koleksi" class="hover:underline">Koleksi</a>
+                <a href="#tentang" class="hover:underline">Tentang</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Model Slider) -->
+    <section class="relative h-[80vh] bg-black overflow-hidden">
+        <div class="flex h-full overflow-x-auto snap-x snap-mandatory scroll-hide">
+            <div class="min-w-full h-full snap-center relative">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80" alt="Model 1" class="w-full h-full object-cover opacity-80">
+                <div class="absolute inset-0 flex flex-col justify-center items-center text-white text-center p-4">
+                    <h2 class="text-5xl md:text-8xl font-black mb-4">NEW LOOK</h2>
+                    <p class="text-lg tracking-[0.5em] font-light">STARSWSD COLLECTION 2026</p>
+                </div>
+            </div>
+            <div class="min-w-full h-full snap-center">
+                <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1200&q=80" alt="Model 2" class="w-full h-full object-cover opacity-80">
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-2">
+            <div class="w-12 h-1 bg-white"></div>
+            <div class="w-12 h-1 bg-white/30"></div>
+            <div class="w-12 h-1 bg-white/30"></div>
+        </div>
+    </section>
+
+    <!-- Brand Description -->
+    <section id="tentang" class="py-20 bg-white">
+        <div class="container mx-auto px-6 text-center max-w-3xl">
+            <h3 class="text-3xl font-bold mb-6">Tentang STARSWSD</h3>
+            <p class="text-gray-600 leading-relaxed text-lg">
+                STARSWSD adalah manifestasi dari gaya hidup modern yang mengutamakan minimalisme dan kualitas tinggi. Kami percaya bahwa pakaian bukan sekadar penutup tubuh, melainkan pernyataan identitas. Dengan kurasi bahan premium dan desain timeless hitam-putih, kami menghadirkan koleksi eksklusif bagi Anda yang menghargai detail dan estetika kelas dunia.
+            </p>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="koleksi" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h2 class="text-4xl font-black">KATALOG PRODUK</h2>
+                    <p class="text-gray-500">Koleksi Baju Pilihan Terbaik</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="p-3 border border-black rounded-full hover:bg-black hover:text-white transition"><i class="fas fa-arrow-left"></i></button>
+                    <button class="p-3 border border-black rounded-full hover:bg-black hover:text-white transition"><i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- PRODUK 1 -->
+                <div class="product-card group bg-white p-4 rounded-xl shadow-sm hover:shadow-xl transition relative">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" alt="Baju 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <a href="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab" download class="download-btn absolute top-2 right-2 bg-white/80 p-2 rounded-full opacity-0 transition">
+                            <i class="fas fa-download"></i>
+                        </a>
+                    </div>
+                    <h4 class="font-bold text-lg">Essential White Tee</h4>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-gray-400 line-through text-sm">Rp 299.000</span>
+                        <span class="text-red-600 font-bold">Rp 149.000</span>
+                    </div>
+                    <div class="flex text-yellow-400 text-xs mb-3">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span class="text-gray-400 ml-1">(120)</span>
+                    </div>
+                    <button onclick="orderWA('Essential White Tee')" class="w-full bg-black text-white py-3 rounded font-bold hover:bg-gray-800 transition uppercase text-xs">Pesan Sekarang</button>
+                </div>
+
+                <!-- PRODUK 2 -->
+                <div class="product-card group bg-white p-4 rounded-xl shadow-sm hover:shadow-xl transition relative">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80" alt="Baju 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <a href="#" download class="download-btn absolute top-2 right-2 bg-white/80 p-2 rounded-full opacity-0 transition">
+                            <i class="fas fa-download"></i>
+                        </a>
+                    </div>
+                    <h4 class="font-bold text-lg">Premium Black Shirt</h4>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-gray-400 line-through text-sm">Rp 450.000</span>
+                        <span class="text-red-600 font-bold">Rp 225.000</span>
+                    </div>
+                    <div class="flex text-yellow-400 text-xs mb-3">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span class="text-gray-400 ml-1">(85)</span>
+                    </div>
+                    <button onclick="orderWA('Premium Black Shirt')" class="w-full bg-black text-white py-3 rounded font-bold hover:bg-gray-800 transition uppercase text-xs">Pesan Sekarang</button>
+                </div>
+
+                <!-- PRODUK 3 -->
+                <div class="product-card group bg-white p-4 rounded-xl shadow-sm hover:shadow-xl transition relative">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=80" alt="Baju 3" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <a href="#" download class="download-btn absolute top-2 right-2 bg-white/80 p-2 rounded-full opacity-0 transition">
+                            <i class="fas fa-download"></i>
+                        </a>
+                    </div>
+                    <h4 class="font-bold text-lg">Streetwear Oversize</h4>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-gray-400 line-through text-sm">Rp 350.000</span>
+                        <span class="text-red-600 font-bold">Rp 199.000</span>
+                    </div>
+                    <div class="flex text-yellow-400 text-xs mb-3">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span class="text-gray-400 ml-1">(210)</span>
+                    </div>
+                    <button onclick="orderWA('Streetwear Oversize')" class="w-full bg-black text-white py-3 rounded font-bold hover:bg-gray-800 transition uppercase text-xs">Pesan Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Social -->
+    <footer class="bg-black text-white py-16">
+        <div class="container mx-auto px-6 grid md:grid-cols-3 gap-12 text-center md:text-left">
+            <div>
+                <h2 class="text-3xl font-black mb-4">STARSWSD</h2>
+                <p class="text-gray-400">Pusat fashion minimalis dengan kualitas premium. Elegansi dalam kesederhanaan.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase tracking-widest">Ikuti Kami</h4>
+                <div class="flex justify-center md:justify-start gap-6 text-2xl">
+                    <a href="#" class="hover:text-pink-500 transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-blue-500 transition"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="hover:text-gray-400 transition"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase tracking-widest">Marketplace</h4>
+                <div class="flex justify-center md:justify-start gap-4">
+                    <a href="#" class="bg-orange-500 px-4 py-2 rounded font-bold text-sm">SHOPEE</a>
+                    <a href="#" class="bg-white text-black px-4 py-2 rounded font-bold text-sm">TIKTOK SHOP</a>
+                </div>
+            </div>
+        </div>
+        <!-- Secret trigger in copyright text -->
+        <div id="copyrightTrigger" onclick="handleAdminClick()" class="border-t border-gray-900 mt-12 pt-8 text-center text-gray-600 text-xs cursor-default select-none">
+            © 2026 STARSWSD. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Admin Hidden Modal -->
+    <div id="adminModal">
+        <div class="bg-white p-8 rounded-2xl max-w-sm w-full mx-4 relative">
+            <button onclick="closeAdmin()" class="absolute top-4 right-4 text-gray-400 hover:text-black"><i class="fas fa-times"></i></button>
+            <h2 class="text-2xl font-black mb-4 text-center">ADMIN DASHBOARD</h2>
+            <div id="adminStats" class="space-y-4">
+                <div class="bg-gray-100 p-4 rounded-lg">
+                    <p class="text-xs text-gray-500 uppercase font-bold">Total Pengunjung</p>
+                    <p id="totalViews" class="text-3xl font-black">0</p>
+                </div>
+                <div class="bg-gray-100 p-4 rounded-lg">
+                    <p class="text-xs text-gray-500 uppercase font-bold">Terakhir Dilihat</p>
+                    <p id="lastSeen" class="text-sm font-medium">Baru saja</p>
+                </div>
+                <button onclick="resetStats()" class="w-full text-xs text-red-500 font-bold uppercase tracking-widest">Reset Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="wa-float">
+        <a href="https://wa.me/628123456789" id="waLink" target="_blank" class="bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-lg border-2 border-white">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Popup Pembeli -->
+    <div id="buyerPopup" class="popup-notification">
+        <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white">
+            <i class="fas fa-shopping-bag text-xs"></i>
+        </div>
+        <div>
+            <p class="text-xs font-bold" id="popupText">Budi baru saja membeli Essential White Tee</p>
+            <p class="text-[10px] text-gray-400">2 menit yang lalu</p>
+        </div>
+    </div>
+
+    <script>
+        const MY_WA_NUMBER = "628123456789"; 
+
+        function orderWA(productName) {
+            const message = `Halo STARSWSD, saya ingin memesan produk: ${productName}. Apakah stok masih tersedia?`;
+            const url = `https://wa.me/${MY_WA_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // Simulasi Pop-up Pembeli
+        const buyers = ["Sandi", "Dewi", "Anita", "Rian", "Fajar", "Jessica"];
+        const products = ["Essential White Tee", "Premium Black Shirt", "Streetwear Oversize"];
+        
+        function showPopup() {
+            const popup = document.getElementById('buyerPopup');
+            const randomBuyer = buyers[Math.floor(Math.random() * buyers.length)];
+            const randomProduct = products[Math.floor(Math.random() * products.length)];
+            
+            document.getElementById('popupText').innerText = `${randomBuyer} baru saja membeli ${randomProduct}`;
+            popup.classList.add('popup-active');
+            
+            setTimeout(() => {
+                popup.classList.remove('popup-active');
+            }, 4000);
+        }
+
+        setInterval(showPopup, 12000);
+        setTimeout(showPopup, 3000);
+
+        // --- ADMIN VISITOR TRACKER LOGIC ---
+        let clickCount = 0;
+        let clickTimer;
+
+        // Record Visit on Load
+        window.addEventListener('load', () => {
+            let views = localStorage.getItem('starswsd_views') || 0;
+            views = parseInt(views) + 1;
+            localStorage.setItem('starswsd_views', views);
+            localStorage.setItem('starswsd_last_visit', new Date().toLocaleString('id-ID'));
+        });
+
+        function handleAdminClick() {
+            clickCount++;
+            clearTimeout(clickTimer);
+            clickTimer = setTimeout(() => { clickCount = 0; }, 1000);
+
+            if (clickCount === 5) {
+                const password = prompt("Masukkan Password Admin:");
+                if (password === "admin123") {
+                    openAdmin();
+                } else {
+                    alert("Akses Ditolak.");
+                }
+                clickCount = 0;
+            }
+        }
+
+        function openAdmin() {
+            const modal = document.getElementById('adminModal');
+            const totalViews = localStorage.getItem('starswsd_views') || 0;
+            const lastVisit = localStorage.getItem('starswsd_last_visit') || '-';
+            
+            document.getElementById('totalViews').innerText = totalViews;
+            document.getElementById('lastSeen').innerText = lastVisit;
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminModal').style.display = 'none';
+        }
+
+        function resetStats() {
+            if(confirm("Hapus semua data riwayat?")) {
+                localStorage.setItem('starswsd_views', 0);
+                document.getElementById('totalViews').innerText = 0;
+            }
+        }
+    </script>
+</body>
+</html>
